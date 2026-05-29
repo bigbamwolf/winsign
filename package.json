@@ -1,0 +1,18 @@
+{
+  "name": "signsnap",
+  "version": "1.0.0",
+  "description": "A free document signing app for the phone. The signing core of CamScanner and Acrobat, nothing else. Open a PDF or a photo, draw your signature once, drop it on the page, then share the flattened PDF. Everything runs in the browser on the device, so no document is ever uploaded and there is no account.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@capacitor/android": "^6.2.1",
+    "@capacitor/cli": "^6.2.1",
+    "@capacitor/core": "^6.2.1",
+    "@capacitor/ios": "^6.2.1"
+  }
+}
