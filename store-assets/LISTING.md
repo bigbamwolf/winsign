@@ -3,8 +3,8 @@
 Drop in once the developer accounts are open. App name is a placeholder until Boss picks the final name.
 
 ## Identity
-* App name: Pixelens Sign
-* Bundle / application id: com.pixelens.sign
+* App name: WinSign (by Pixelens Creative Solutions)
+* Bundle / application id: com.pixelens.sign (can be com.pixelens.winsign, set before first store submit)
 * Developer: Pixelens Creative Solutions
 * Category: Productivity (secondary: Business)
 * Price: Free
