@@ -4,7 +4,7 @@
 // breaks the pdf.js render pipeline, so anything outside the shell allowlist
 // passes straight through to the browser with no respondWith.
 
-var CACHE = 'pixelens-sign-v1';
+var CACHE = 'pixelens-sign-v2';
 var SHELL = [
   './', './index.html', './styles.css', './app.js', './manifest.webmanifest',
   './icon.svg', './icon-192.png', './icon-512.png',
