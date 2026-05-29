@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Pixelens Sign</string>
-    <string name="title_activity_main">Pixelens Sign</string>
+    <string name="app_name">WinSign</string>
+    <string name="title_activity_main">WinSign</string>
     <string name="package_name">com.pixelens.sign</string>
     <string name="custom_url_scheme">com.pixelens.sign</string>
 </resources>
