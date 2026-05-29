@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0f1115">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pixelens Sign">
+<title>Pixelens Sign</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="styles.css">
+<script defer src="vendor/pdf.min.js"></script>
+<script defer src="vendor/pdf-lib.min.js"></script>
+<script defer src="vendor/signature_pad.umd.min.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<div id="app">
+
+  <div class="topbar">
+    <div class="brand"><img class="brandlogo" src="assets/logo-light.png" alt="Pixelens"><span class="brandtag">Sign</span></div>
+    <div class="spacer"></div>
+    <div class="pagenav hidden" id="pagenav">
+      <button class="iconbtn" id="prevPage" aria-label="Previous page">&#8249;</button>
+      <span id="pageLabel">1 / 1</span>
+      <button class="iconbtn" id="nextPage" aria-label="Next page">&#8250;</button>
+    </div>
+    <button class="iconbtn hidden" id="newDoc" aria-label="New document">&#43;</button>
+  </div>
+
+  <div class="home" id="home">
+    <img class="homelogo" src="assets/logo-light.png" alt="Pixelens Creative Solutions">
+    <h1>Sign any document</h1>
+    <p>Open a PDF or a photo, drop your signature, then share it. Everything stays on your phone. Free, no account.</p>
+    <button class="bigbtn primary" id="openPdf"><span class="em">&#128196;</span> Open a PDF</button>
+    <button class="bigbtn" id="openImg"><span class="em">&#128247;</span> Snap or pick a photo</button>
+  </div>
+
+  <div class="stagewrap hidden" id="stagewrap">
+    <div class="stage" id="stage">
+      <canvas id="pdfCanvas"></canvas>
+      <div id="overlay"></div>
+    </div>
+  </div>
+
+  <div class="toolbar hidden" id="toolbar">
+    <button class="tool" id="tSign"><span class="em">&#9997;</span> Sign</button>
+    <button class="tool" id="tText"><span class="em">&#128290;</span> Text</button>
+    <button class="tool" id="tDate"><span class="em">&#128197;</span> Date</button>
+    <button class="tool save" id="tSave"><span class="em">&#11015;</span> Save</button>
+  </div>
+
+</div>
+
+<div class="modal hidden" id="sigModal">
+  <div class="sheet">
+    <h2>Draw your signature</h2>
+    <p>Use your finger. It is saved on this device so you only draw it once.</p>
+    <div class="padwrap">
+      <canvas id="sigPad"></canvas>
+      <div class="padbase"></div>
+    </div>
+    <div class="row">
+      <button id="sigClear">Clear</button>
+      <button id="sigCancel">Cancel</button>
+      <button id="sigSave" class="primary">Use signature</button>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="filePdf" accept="application/pdf" class="hidden">
+<input type="file" id="fileImg" accept="image/*" capture="environment" class="hidden">
+<div class="toast" id="toast"></div>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
+</script>
+</body>
+</html>
