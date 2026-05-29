@@ -286,16 +286,46 @@
         return chain.then(function () { return doc.save(); });
       });
     }).then(function (out) {
-      var blob = new Blob([out], { type: 'application/pdf' });
       var fname = 'signed-' + Date.now() + '.pdf';
-      var file = new File([blob], fname, { type: 'application/pdf' });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        return navigator.share({ files: [file], title: 'Signed document' })
-          .then(function () { toast('Shared'); })
-          .catch(function () { downloadBlob(blob, fname); });
-      }
-      downloadBlob(blob, fname);
+      return shareSignedPdf(out, fname);
     });
+  }
+
+  // Always share the finished PDF as a real file, never a link.
+  function shareSignedPdf(out, fname) {
+    var cap = window.Capacitor;
+    var native = cap && cap.isNativePlatform && cap.isNativePlatform();
+    if (native && cap.Plugins && cap.Plugins.Filesystem && cap.Plugins.Share) {
+      var FS = cap.Plugins.Filesystem, SH = cap.Plugins.Share;
+      return FS.writeFile({ path: fname, data: uint8ToBase64(out), directory: 'CACHE' })
+        .then(function () { return FS.getUri({ path: fname, directory: 'CACHE' }); })
+        .then(function (res) {
+          return SH.share({ title: 'Signed document', files: [res.uri], dialogTitle: 'Share signed PDF' });
+        })
+        .then(function () { toast('Shared'); })
+        .catch(function () { webShareOrDownload(out, fname); });
+    }
+    return webShareOrDownload(out, fname);
+  }
+
+  function webShareOrDownload(out, fname) {
+    var blob = new Blob([out], { type: 'application/pdf' });
+    var file = new File([blob], fname, { type: 'application/pdf' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      return navigator.share({ files: [file], title: 'Signed document' })
+        .then(function () { toast('Shared'); })
+        .catch(function () { downloadBlob(blob, fname); });
+    }
+    downloadBlob(blob, fname);
+    return Promise.resolve();
+  }
+
+  function uint8ToBase64(bytes) {
+    var chunk = 0x8000, parts = [];
+    for (var i = 0; i < bytes.length; i += chunk) {
+      parts.push(String.fromCharCode.apply(null, bytes.subarray(i, i + chunk)));
+    }
+    return btoa(parts.join(''));
   }
 
   function downloadBlob(blob, fname) {
