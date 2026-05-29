@@ -53,7 +53,7 @@ button{font-family:inherit;cursor:pointer}
 }
 .bigbtn:active{transform:scale(.99)}
 .bigbtn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-dark));border:none;color:#fff}
-.bigbtn .em{font-size:22px}
+.bigbtn .ic{width:22px;height:22px;flex:none}
 
 .stagewrap{flex:1;overflow:auto;display:flex;justify-content:center;background:#0a0c10;padding:14px}
 .stage{position:relative;align-self:flex-start}
@@ -81,7 +81,7 @@ button{font-family:inherit;cursor:pointer}
   display:flex;flex-direction:column;align-items:center;gap:4px;
 }
 .tool:active{transform:scale(.97)}
-.tool .em{font-size:20px}
+.tool .ic{width:23px;height:23px}
 .tool.save{background:linear-gradient(135deg,var(--accent),var(--accent-dark));border:none;color:#fff}
 
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;z-index:50}
